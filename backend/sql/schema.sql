@@ -55,6 +55,11 @@ CREATE TABLE IF NOT EXISTS venues (
   location VARCHAR(150) NOT NULL,
   capacity INT NOT NULL,
   type ENUM('auditorium', 'lab', 'sports_hall', 'study_room', 'other') NOT NULL DEFAULT 'other',
+  allowed_roles VARCHAR(255) NOT NULL DEFAULT 'student,staff,club_organizer',
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  has_projector TINYINT(1) NOT NULL DEFAULT 0,
+  has_microphone TINYINT(1) NOT NULL DEFAULT 0,
+  has_extra_chairs TINYINT(1) NOT NULL DEFAULT 0,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
@@ -69,8 +74,38 @@ CREATE TABLE IF NOT EXISTS reservations (
   start_time TIME NOT NULL,
   end_time TIME NOT NULL,
   status ENUM('upcoming', 'cancelled', 'completed', 'pending_approval') NOT NULL DEFAULT 'upcoming',
+  attendee_limit INT NULL,
+  is_public TINYINT(1) NOT NULL DEFAULT 1,
+  admin_comment TEXT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
   FOREIGN KEY (venue_id) REFERENCES venues(id) ON DELETE CASCADE
+);
+
+-- Epic 5: Ticketing & RSVP
+CREATE TABLE IF NOT EXISTS event_registrations (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  reservation_id INT NOT NULL,
+  status ENUM('registered', 'waitlisted', 'cancelled') NOT NULL DEFAULT 'registered',
+  ticket_code VARCHAR(100) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (reservation_id) REFERENCES reservations(id) ON DELETE CASCADE,
+  UNIQUE KEY unique_user_event (user_id, reservation_id)
+);
+
+-- Epic 6: Notifications
+CREATE TABLE IF NOT EXISTS notifications (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  type VARCHAR(50) NOT NULL,
+  title VARCHAR(150) NOT NULL,
+  message TEXT NOT NULL,
+  link VARCHAR(255) NULL,
+  is_read TINYINT(1) NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );

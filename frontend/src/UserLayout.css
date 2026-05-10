@@ -1,0 +1,109 @@
+/* UserLayout.css */
+
+.user-layout-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f8fafc; /* Light gray background */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+}
+
+.user-topbar {
+  background-color: #2f3954; /* Deep navy blue */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 40px;
+  color: white;
+}
+
+.user-brand {
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+  text-decoration: none;
+}
+
+.user-nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.user-nav-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  transition: color 0.2s;
+}
+
+.user-nav-links a:hover {
+  color: white;
+}
+
+.user-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.user-welcome-text {
+  font-size: 15px;
+  color: #cbd5e1;
+}
+
+.user-welcome-text strong {
+  color: white;
+  font-weight: 600;
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid white;
+}
+
+.user-logout-link {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  transition: opacity 0.2s;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.user-logout-link:hover {
+  text-decoration: underline;
+  opacity: 0.9;
+}
+
+.user-browse-btn {
+  background-color: #3b82f6; /* Bright blue */
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+.user-browse-btn:hover {
+  background-color: #2563eb;
+}
+
+.user-main-content {
+  flex: 1;
+  padding: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}

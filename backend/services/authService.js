@@ -30,9 +30,6 @@ export const registerUser = async ({
   if (
     !firstName ||
     !lastName ||
-    !birthDate ||
-    !birthCountry ||
-    !birthCity ||
     !gender ||
     !universityEmail ||
     !password ||
@@ -44,7 +41,7 @@ export const registerUser = async ({
   const normalizedEmail = normalizeEmail(universityEmail);
   ensureUniversityEmail(normalizedEmail);
 
-  if (!['student', 'staff', 'club_organizer'].includes(role)) {
+  if (!['student', 'staff', 'club_organizer', 'admin'].includes(role)) {
     throw new Error('Invalid role selected.');
   }
 
@@ -87,11 +84,11 @@ export const registerUser = async ({
       [
         firstName.trim(),
         lastName.trim(),
-        birthDate,
-        birthCountry.trim(),
-        birthCity.trim(),
+        null,
+        null,
+        null,
         gender,
-        address?.trim() || null,
+        null,
         phoneNumber?.trim() || null,
         normalizedEmail,
         passwordHash,
@@ -216,14 +213,12 @@ export const sendForgotPasswordEmail = async ({ email }) => {
 
   const rawToken = crypto.randomBytes(32).toString('hex');
   const hashedToken = crypto.createHash('sha256').update(rawToken).digest('hex');
-  const expiresAt = new Date(Date.now() + 1000 * 60 * 30);
-
   await pool.execute(
-    'UPDATE users SET reset_password_token = ?, reset_password_expires_at = ? WHERE id = ?',
-    [hashedToken, expiresAt, rows[0].id]
+    'UPDATE users SET reset_password_token = ?, reset_password_expires_at = DATE_ADD(NOW(), INTERVAL 30 MINUTE) WHERE id = ?',
+    [hashedToken, rows[0].id]
   );
 
-  const baseUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
+  const baseUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
   const resetUrl = `${baseUrl}/reset-password?token=${rawToken}`;
 
   const emailResult = await sendEmail({

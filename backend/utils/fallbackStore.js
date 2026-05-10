@@ -6,6 +6,7 @@ let nextUserId = 2;
 let nextVenueId = 3;
 let nextReservationId = 1;
 let nextEquipmentRequestId = 1;
+let nextRegistrationId = 1;
 
 export const fallbackUsers = [
   {
@@ -26,10 +27,12 @@ export const fallbackVenues = [
 
 export const fallbackReservations = [];
 export const fallbackEquipmentRequests = [];
+export const fallbackEventRegistrations = [];
 
 export const ids = {
   nextUserId: () => nextUserId++,
   nextVenueId: () => nextVenueId++,
   nextReservationId: () => nextReservationId++,
-  nextEquipmentRequestId: () => nextEquipmentRequestId++
+  nextEquipmentRequestId: () => nextEquipmentRequestId++,
+  nextRegistrationId: () => nextRegistrationId++
 };

@@ -1,0 +1,186 @@
+.admin-events-container {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.admin-events-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.admin-events-header h2 {
+  font-size: 1.8rem;
+  color: #1e293b;
+  margin: 0 0 0.5rem 0;
+}
+
+.admin-events-header p {
+  color: #64748b;
+  margin: 0;
+}
+
+.admin-events-filters {
+  display: flex;
+  background: white;
+  padding: 0.3rem;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+}
+
+.filter-btn {
+  background: transparent;
+  border: none;
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  font-weight: 500;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  color: #1e293b;
+}
+
+.filter-btn.active {
+  background: #3b82f6;
+  color: white;
+  box-shadow: 0 2px 4px rgb(59 130 246 / 0.2);
+}
+
+.admin-events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.admin-events-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem 2rem;
+  background: white;
+  border-radius: 12px;
+  border: 1px dashed #cbd5e1;
+  color: #64748b;
+  font-size: 1.1rem;
+}
+
+.admin-event-card {
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s;
+}
+
+.admin-event-card:hover {
+  transform: translateY(-4px);
+}
+
+.admin-event-image-container {
+  height: 180px;
+  overflow: hidden;
+  position: relative;
+}
+
+.admin-event-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.event-status-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.1);
+}
+
+.status-pending { background: #f59e0b; color: white; }
+.status-approved { background: #10b981; color: white; }
+.status-rejected { background: #ef4444; color: white; }
+
+.admin-event-content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.admin-event-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 1rem 0;
+  line-height: 1.3;
+}
+
+.admin-event-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.admin-event-meta-list p {
+  margin: 0;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.admin-event-meta-list strong {
+  color: #1e293b;
+  font-weight: 600;
+  margin-right: 0.25rem;
+}
+
+.admin-event-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: auto;
+}
+
+.admin-btn {
+  padding: 0.75rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.admin-btn.approve {
+  background-color: #d1fae5;
+  color: #059669;
+}
+
+.admin-btn.approve:hover {
+  background-color: #10b981;
+  color: white;
+}
+
+.admin-btn.reject {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.admin-btn.reject:hover {
+  background-color: #ef4444;
+  color: white;
+}
