@@ -17,7 +17,7 @@ import { ForgotPasswordPage, ResetPasswordPage } from "./components/ResetPasswor
 import AdminAddVenue from "./components/AdminAddVenue.jsx";
 import "./Auth.css";
 import "./AdminLayout.css";
-import heroImage from "./assets/hero.png";
+import heroImage from "./assets/hero.jpg";
 
 export const API_BASE_URL = "http://localhost:5000";
 

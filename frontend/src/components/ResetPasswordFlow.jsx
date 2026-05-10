@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { API_BASE_URL } from '../App.jsx';
-import heroImage from '../assets/hero.png';
+import heroImage from '../assets/hero.jpg';
 
 export function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
