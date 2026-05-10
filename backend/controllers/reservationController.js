@@ -266,6 +266,13 @@ export const approveReservation = async (req, res) => {
          `Your event "${d.event_name}" at ${d.venue_name} on ${new Date(d.reservation_date).toLocaleDateString()} at ${d.start_time} has been approved.`,
          '/app/bookings']
       );
+
+      // Generate an automatic ticket for the requester to show as proof of booking
+      const ticketCode = `TKT-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+      await pool.query(
+        `INSERT IGNORE INTO event_registrations (user_id, reservation_id, status, ticket_code) VALUES (?, ?, 'registered', ?)`,
+        [d.user_id, reservationId, ticketCode]
+      );
     }
 
     console.log(`Reservation ${reservationId} approved with is_public=${publicValue}.`);
@@ -275,6 +282,17 @@ export const approveReservation = async (req, res) => {
       const reservation = fallbackReservations.find((item) => item.id === Number(reservationId));
       if (!reservation) return res.status(404).json({ message: 'Reservation not found.' });
       reservation.status = 'upcoming';
+
+      // Fallback ticket generation
+      const ticketCode = `TKT-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+      fallbackEventRegistrations.push({
+        id: ids.nextRegistrationId(),
+        user_id: reservation.user_id,
+        reservation_id: reservation.id,
+        status: 'registered',
+        ticket_code: ticketCode
+      });
+
       return res.json({ message: 'Reservation approved successfully.' });
     }
     console.error('Error approving reservation:', error);
@@ -325,8 +343,8 @@ export const rejectReservation = async (req, res) => {
 export const getAllReservations = async (req, res) => {
   try {
     const query = `
-      SELECT r.*, v.name as venue_name, v.location, v.type as venue_type, u.first_name, u.last_name,
-             e.projector, e.microphone, e.extra_chairs_count
+      SELECT r.*, v.name as venue_name, v.location, v.type as venue_type, u.first_name, u.last_name, u.role,
+              e.projector, e.microphone, e.extra_chairs_count
       FROM reservations r
       JOIN venues v ON r.venue_id = v.id
       JOIN users u ON r.user_id = u.id

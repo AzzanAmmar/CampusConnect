@@ -166,7 +166,7 @@ const AdminEvents = () => {
                 <div className="admin-event-content">
                   <h3 className="admin-event-name">{r.event_name}</h3>
                   <div className="admin-event-meta-list">
-                    <p><strong>Organizer:</strong> {r.first_name} {r.last_name}</p>
+                    <p><strong>Requester:</strong> {r.first_name} {r.last_name} <span style={{fontSize: '0.85rem', color: '#6b7280', textTransform: 'capitalize'}}>({r.role ? r.role.replace('_', ' ') : 'student'})</span></p>
                     <p><strong>Venue:</strong> {r.venue_name}</p>
                     <p><strong>Date:</strong> {new Date(r.reservation_date).toLocaleDateString()}</p>
                     <p><strong>Time:</strong> {r.start_time} to {r.end_time}</p>
@@ -175,7 +175,7 @@ const AdminEvents = () => {
                       <span style={{ padding: '2px 8px', borderRadius: '10px', fontSize: '0.8rem', fontWeight: '600',
                         background: r.is_public ? '#d1fae5' : '#fef3c7',
                         color: r.is_public ? '#065f46' : '#92400e' }}>
-                        {r.is_public ? '🌐 Public (Students can see)' : '🔒 Private (Staff only)'}
+                        {r.is_public ? '🌐 Public Event' : '🔒 Private Booking'}
                       </span>
                     </p>
                     {(r.projector || r.microphone || r.extra_chairs_count > 0) && (

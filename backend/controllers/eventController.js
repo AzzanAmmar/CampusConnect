@@ -1,5 +1,5 @@
 import { pool } from '../config/db.js';
-import { fallbackEventRegistrations, fallbackReservations, fallbackVenues, ids, isDbUnavailable } from '../utils/fallbackStore.js';
+import { fallbackEventRegistrations, fallbackReservations, fallbackVenues, fallbackUsers, ids, isDbUnavailable } from '../utils/fallbackStore.js';
 import crypto from 'crypto';
 
 export const getAvailableEvents = async (req, res) => {
@@ -81,6 +81,23 @@ export const getAttendeeList = async (req, res) => {
 
     res.json(attendees);
   } catch (error) {
+    if (isDbUnavailable(error)) {
+      const attendees = fallbackEventRegistrations
+        .filter(er => er.reservation_id === Number(reservationId))
+        .map(er => {
+          const user = fallbackUsers.find(u => u.id === er.user_id);
+          return {
+            id: er.id,
+            status: er.status,
+            ticket_code: er.ticket_code,
+            created_at: new Date().toISOString(),
+            first_name: user?.first_name || 'Student',
+            last_name: user?.last_name || 'User',
+            email: user?.email || 'student@isik.edu.tr'
+          };
+        });
+      return res.json(attendees);
+    }
     console.error('Error fetching attendee list:', error);
     res.status(500).json({ message: 'Server error while fetching attendees.' });
   }
@@ -105,6 +122,28 @@ export const getEventHistory = async (req, res) => {
     );
     res.json(history);
   } catch (error) {
+    if (isDbUnavailable(error)) {
+      const history = fallbackEventRegistrations
+        .filter(er => er.user_id === userId && er.status === 'registered')
+        .map(er => {
+          const r = fallbackReservations.find(res => res.id === er.reservation_id);
+          if (!r || new Date(r.reservation_date) >= new Date()) return null;
+          const v = fallbackVenues.find(venue => venue.id === r.venue_id);
+          return {
+            ticket_code: er.ticket_code,
+            registration_status: er.status,
+            event_name: r.event_name,
+            reservation_date: r.reservation_date,
+            start_time: r.start_time,
+            end_time: r.end_time,
+            venue_name: v?.name,
+            location: v?.location,
+            organizer_first: 'Student',
+            organizer_last: 'User'
+          };
+        }).filter(Boolean);
+      return res.json(history);
+    }
     console.error('Error fetching event history:', error);
     res.status(500).json({ message: 'Server error while fetching event history.' });
   }
@@ -127,6 +166,23 @@ export const getMyTickets = async (req, res) => {
     );
     res.json(tickets);
   } catch (error) {
+    if (isDbUnavailable(error)) {
+      const tickets = fallbackEventRegistrations
+        .filter(er => er.user_id === userId && er.status === 'registered' && er.ticket_code)
+        .map(er => {
+          const r = fallbackReservations.find(res => res.id === er.reservation_id);
+          if (!r || new Date(r.reservation_date) < new Date(new Date().setHours(0,0,0,0))) return null;
+          const v = fallbackVenues.find(venue => venue.id === r.venue_id);
+          return {
+            ticket_code: er.ticket_code,
+            event_name: r.event_name,
+            reservation_date: r.reservation_date,
+            start_time: r.start_time,
+            venue_name: v?.name
+          };
+        }).filter(Boolean);
+      return res.json(tickets);
+    }
     console.error('Error fetching tickets:', error);
     res.status(500).json({ message: 'Server error while fetching tickets.' });
   }
