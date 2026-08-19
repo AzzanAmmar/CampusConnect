@@ -1,6 +1,13 @@
 import bcrypt from 'bcryptjs';
 
-export const isDbUnavailable = (error) => error?.code === 'ECONNREFUSED';
+export const isDbUnavailable = (error) =>
+  error?.code === 'ECONNREFUSED' ||
+  error?.code === 'ER_ACCESS_DENIED_ERROR' ||
+  error?.code === 'ER_ACCESS_DENIED_NO_PASSWORD' ||
+  error?.code === 'ER_DBACCESS_DENIED_ERROR' ||
+  error?.code === 'PROTOCOL_CONNECTION_LOST' ||
+  error?.code === 'ER_NO_DB_ERROR';
+
 
 let nextUserId = 2;
 let nextVenueId = 3;
